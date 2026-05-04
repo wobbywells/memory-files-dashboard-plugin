@@ -13,6 +13,19 @@ from hermes_agent.hermes_constants import get_hermes_home
 
 router = APIRouter()
 
+# OpenRouter model-cache settings (Task 1)
+CACHE_TTL_SECONDS = 24 * 60 * 60
+PLUGIN_DATA_DIR = Path(get_hermes_home()) / "plugins" / "memory-files"
+MODELS_JSON_PATH = PLUGIN_DATA_DIR / "openrouter_models.filtered.json"
+MODELS_MD_PATH = PLUGIN_DATA_DIR / "openrouter_models.filtered.md"
+
+
+def _ensure_plugin_data_dir() -> Path:
+    """Ensure plugin data directory exists and return it."""
+    PLUGIN_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    return PLUGIN_DATA_DIR
+
+
 _ALLOWED = {
     "USER.md": Path("memories/USER.md"),
     "SOUL.md": Path("SOUL.md"),
