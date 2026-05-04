@@ -1,0 +1,13 @@
+{
+  "name": "memory-files",
+  "label": "Memory Files",
+  "description": "Dashboard plugin skeleton for editing USER.md, SOUL.md, and MEMORY.md.",
+  "icon": "FileText",
+  "version": "0.1.0",
+  "tab": {
+    "path": "/memory-files",
+    "position": "after:skills"
+  },
+  "entry": "dist/index.js",
+  "api": "plugin_api.py"
+}
