@@ -54,7 +54,8 @@
       root.innerHTML = '<div style="padding:16px">Loading...</div>';
 
       const { files } = await api('/files');
-      const initial = files[0] || 'USER.md';
+      const fileNames = (files || []).map((f) => (typeof f === 'string' ? f : f.name));
+      const initial = fileNames[0] || 'USER.md';
       const first = await api(`/files/${encodeURIComponent(initial)}`);
 
       root.innerHTML = `
@@ -63,7 +64,7 @@
             <h2 style="margin:0">Memory Files Editor</h2>
             <div>
               <label for="mf-select">File</label>
-              <select id="mf-select">${files
+              <select id="mf-select">${fileNames
                 .map((f) => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`)
                 .join('')}</select>
             </div>
@@ -100,12 +101,14 @@
       const modelsTable = root.querySelector('#mf-models-table');
 
       select.value = initial;
+      let currentRevision = first.revision || null;
 
       select.addEventListener('change', async () => {
         status.textContent = 'Loading...';
         try {
           const data = await api(`/files/${encodeURIComponent(select.value)}`);
           text.value = data.content || '';
+          currentRevision = data.revision || null;
           status.textContent = '';
         } catch (e) {
           status.textContent = `Load failed: ${e.message}`;
@@ -115,10 +118,11 @@
       save.addEventListener('click', async () => {
         status.textContent = 'Saving...';
         try {
-          await api(`/files/${encodeURIComponent(select.value)}`, {
+          const out = await api(`/files/${encodeURIComponent(select.value)}`, {
             method: 'POST',
-            body: JSON.stringify({ content: text.value }),
+            body: JSON.stringify({ content: text.value, revision: currentRevision }),
           });
+          currentRevision = out.revision || currentRevision;
           status.textContent = `Saved ${select.value}`;
         } catch (e) {
           status.textContent = `Save failed: ${e.message}`;

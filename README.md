@@ -62,10 +62,13 @@ Exact absolute paths are returned by:
 
 ## Install as a plugin repo
 
+This repo includes Hermes plugin schema files (`plugin.yaml` + `__init__.py`) plus dashboard assets (`dashboard/manifest.json`).
+
 1. Commit this folder to GitHub.
-2. Run: `hermes plugins install <owner>/<repo>`
+2. Install plugin: `hermes plugins install <owner>/<repo>`
 3. Start dashboard: `hermes dashboard`
 4. Rescan dashboard plugins if needed.
+5. Open tab: `/memory-files`
 
 ## Quick test flow
 
