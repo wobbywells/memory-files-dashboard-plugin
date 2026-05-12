@@ -1,9 +1,9 @@
 {
   "name": "memory-files",
   "label": "Memory Files",
-  "description": "Dashboard plugin skeleton for editing USER.md, SOUL.md, and MEMORY.md.",
+  "description": "Simple dashboard editor for USER.md and MEMORY.md.",
   "icon": "FileText",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "tab": {
     "path": "/memory-files",
     "position": "after:skills"

@@ -39,7 +39,7 @@ def test_allowed_files_list_shape(app_and_mod):
     assert r.status_code == 200
     body = r.json()
     names = [f["name"] for f in body["files"]]
-    assert set(names) == {"USER.md", "SOUL.md", "MEMORY.md"}
+    assert set(names) == {"USER.md", "MEMORY.md"}
 
 
 def test_read_and_write_roundtrip_with_revision(app_and_mod):
@@ -65,16 +65,16 @@ def test_revision_conflict_returns_409(app_and_mod):
     client = TestClient(app)
 
     # first write
-    a = client.post("/api/plugins/memory-files/files/SOUL.md", json={"content": "a"})
+    a = client.post("/api/plugins/memory-files/files/MEMORY.md", json={"content": "a"})
     assert a.status_code == 200
     current = a.json()["revision"]
 
     # second write moves revision
-    b = client.post("/api/plugins/memory-files/files/SOUL.md", json={"content": "b", "revision": current})
+    b = client.post("/api/plugins/memory-files/files/MEMORY.md", json={"content": "b", "revision": current})
     assert b.status_code == 200
 
     # stale revision now conflicts
-    c = client.post("/api/plugins/memory-files/files/SOUL.md", json={"content": "c", "revision": current})
+    c = client.post("/api/plugins/memory-files/files/MEMORY.md", json={"content": "c", "revision": current})
     assert c.status_code == 409
 
 
@@ -90,12 +90,28 @@ def test_non_regular_file_rejected_on_read(app_and_mod):
     client = TestClient(app)
 
     # create a symlink at the allowlisted location
-    target = home / "SOUL.md"
-    real = home / "real_soul.md"
+    target = home / "memories" / "MEMORY.md"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    real = home / "real_memory.md"
     real.write_text("x", encoding="utf-8")
     if target.exists() or target.is_symlink():
         target.unlink()
     target.symlink_to(real)
 
-    r = client.get("/api/plugins/memory-files/files/SOUL.md")
+    r = client.get("/api/plugins/memory-files/files/MEMORY.md")
     assert r.status_code == 400
+
+
+def test_standalone_section_sign_delimiter_lines_are_stripped_on_save(app_and_mod):
+    app, _mod, _home = app_and_mod
+    client = TestClient(app)
+
+    r = client.post(
+        "/api/plugins/memory-files/files/USER.md",
+        json={"content": "alpha\n§\nbeta\n  §  \ngamma"},
+    )
+    assert r.status_code == 200
+
+    out = client.get("/api/plugins/memory-files/files/USER.md")
+    assert out.status_code == 200
+    assert out.json()["content"] == "alpha\nbeta\ngamma"

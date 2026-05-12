@@ -1,11 +1,9 @@
 name: memory-files
-version: 0.2.0
-description: "Dashboard plugin for editing USER.md, SOUL.md, and MEMORY.md with safe allowlist + revisioned atomic saves; includes OpenRouter models cache panel."
+version: 0.3.0
+description: "Dashboard plugin for safely editing Hermes USER.md and MEMORY.md files with revisioned atomic saves."
 author: artis + Hermes
 kind: standalone
 platforms:
   - linux
   - macos
   - windows
-requires_env:
-  - OPENROUTER_API_KEY
