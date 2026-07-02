@@ -21,6 +21,15 @@ What it does:
 - `GET /api/plugins/memory-files/files/{name}`
 - `POST /api/plugins/memory-files/files/{name}`
 
+## Companion X/Twitter Memory
+
+For social monitoring profiles, pair this memory-file dashboard with
+[Hermes Tweet](https://github.com/Xquik-dev/hermes-tweet). Hermes Tweet can
+collect X/Twitter account, post, or trend context inside Hermes, while this
+dashboard helps inspect the retained `MEMORY.md` or `USER.md` campaign facts,
+audience constraints, and follow-up notes. Hermes Tweet is a third-party
+project maintained by Xquik-dev, not by this repository.
+
 ## Notes
 
 - This plugin is dashboard-only (no CLI tools).
